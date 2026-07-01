@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/*
+  Constellation, strict monochrome Geist design language.
+  Tokens sourced from vercel.com/design.md, inverted for a pure-black canvas.
+  Categories are NEVER distinguished by saturated color, only size + gray tone.
+  The single accent (#006bff) is reserved for focus rings / rare emphasis.
+*/
+
+:root {
+  /* surfaces */
+  --background: #000000;
+  --panel: #0a0a0a;
+  --panel-blur: rgba(8, 8, 8, 0.72);
+
+  /* foreground scale (Geist gray, dark-mode) */
+  --fg: #ffffff;
+  --fg-secondary: #a1a1a1;
+  --fg-muted: #6b6b6b;
+  --fg-faint: #444444;
+
+  /* hairlines, 1px borders, no heavy shadows */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  /* the one accent, used with restraint */
+  --accent: #006bff;
+  --accent-soft: rgba(0, 107, 255, 0.16);
+
+  /* radii */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  /* motion, short, functional only */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden; /* the graph owns the viewport */
+  overscroll-behavior: none;
+}
+
+/* Subtle dot-grid, like vercel.com, barely perceptible over the black canvas. */
+.dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  /* soft vignette so the grid fades toward the edges */
+  -webkit-mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    #000 40%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 90% 80% at 50% 50%,
+    #000 40%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* Two-layer focus ring, Geist-style, for keyboard users. */
+:where(button, a, input, [tabindex]):focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--accent);
+  border-radius: var(--radius-sm);
+}
+
+.font-mono {
+  font-family: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+}
+
+/*
+  react-force-graph hover labels live in a `.float-tooltip-kap` div that ships
+  its own background + padding. Our label HTML draws its own styled chip, so we
+  strip the wrapper to a single clean layer.
+*/
+.float-tooltip-kap {
+  background: transparent !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  max-width: none !important;
+}
+
+/* Thin, unobtrusive scrollbars inside panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* Light travelling around the brand triangle. */
+@keyframes tri-run {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.tri-spark {
+  stroke-dashoffset: 0;
+  animation: tri-run 2.8s linear infinite;
+}
+.tri-spark-2 {
+  stroke-dashoffset: -40;
+  animation: tri-run 2.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
